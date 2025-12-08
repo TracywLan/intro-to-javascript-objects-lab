@@ -183,10 +183,10 @@ Also, log the `game.items` array to confirm that the pokeball quantity is being 
 Solve Exercise 11 here:
 */
 
-
+const pokeballs = game.items[1]
 game.catchPokemon = function(pokemonObj) {
     this.party.push(pokemonObj);
-    this.items[1].quantity--;
+    pokeballs.quantity--;
 
 };
 
@@ -264,12 +264,12 @@ This method should:
 Solve Exercise 14 here:
 */
 
+
+
 game.partyCount = function() {
-    partyCount = 0;
-    game.partyCount = partyCount;
     return this.party.length;
 };
-
+game.partyCount();
 console.log('Exercise 14',game);
 
 
@@ -311,7 +311,9 @@ Exercise 17
 Solve Exercise 17 here:
 */
 
+game.sortParty = game.party.sort((a, b) => b.hp - a.hp);
 
+console.log('Exercise 17',game.party);
 
 /*
 Exercise 18
@@ -332,7 +334,22 @@ Also, log the `game.items` array to confirm that the pokeball quantity is being 
 Solve Exercise 18 here:
 */
 
+game.collection = [];
 
+game.catchPokemon = function(pokemonObj) {
+  
+  if(this.party.length<6){
+    this.party.push(pokemonObj);
+  }else {
+    this.collection.push(pokemonObj)
+  }
+    this.items[1].quantity--;
+    this.party.sortParty;
+
+};
+
+game.catchPokemon(pokemon[112]);
+console.log('Exercise 18',game.party);
 
 
 /*
@@ -347,6 +364,21 @@ Solve Exercise 19 here:
 */
 
 
+game.catchPokemon = function(pokemonObj) {
+  
+  if(this.party.length<6){
+    this.party.push(pokemonObj);
+  }else {
+    this.collection.push(pokemonObj)
+  }
+    this.items[1].quantity--;
+    this.party.sortParty;
+
+};
+
+game.catchPokemon(pokemon[112]);
+console.log('Exercise 19',game.party);
+
 
 /*
 Exercise 20
@@ -359,6 +391,35 @@ If there is not a match, then return a string noting that the selected Pokemon d
 Solve Exercise 20 here:
 */
 
+
+
+game.catchPokemon = function(pokemonName) {
+  const name = pokemonName.toLowerCase();
+  const pokemonObj = pokemon.find(p => p.name.toLowerCase() === name);
+
+  if (!pokemonObj) {
+    console.log(`Pokemon "${pokemonObj.name}" does not exist.`)
+    return;
+  }
+
+  if (game.items[1].quantity <= 0) {
+    console.log(`Not enough Pokeballs!`);
+    return;
+  }
+
+  if (this.party.length < 6) {
+    this.party.push(pokemonObj);
+  } else {
+    this.collection.push(pokemonObj);
+  }
+
+  this.items[1].quantity--;
+  
+  console.log(`Caught ${pokemonObj.name}!`);
+};
+
+game.catchPokemon('eevee');
+console.log('Exercise 20',game.collection);
 
 
 /*
